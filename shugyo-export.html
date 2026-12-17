@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Export SHUGYO 100</title>
+<style>body{font:16px system-ui;background:#0b0908;color:#f4efec;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;text-align:center}button{background:#ff5a1f;color:#fff;border:0;border-radius:999px;padding:14px 26px;font:600 16px system-ui;cursor:pointer}p{max-width:420px;color:#9d948f}</style></head><body><div>
+<h2>Exporter mes données SHUGYO 100</h2>
+<p>À ouvrir à la même adresse que ton ancien fichier SHUGYO_100.html. Le bouton télécharge tes jours cochés, que tu peux importer dans le Hub (⚙ → Importer).</p>
+<button id="b">Télécharger</button><p id="m"></p></div>
+<script>document.getElementById('b').onclick=function(){var r=null;try{r=localStorage.getItem('shugyo100')}catch(e){}
+if(!r){document.getElementById('m').textContent='Aucune donnée trouvée à cette adresse.';return}
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r],{type:'application/json'}));a.download='shugyo100-export.json';a.click();document.getElementById('m').textContent='Fichier téléchargé.'}</script></body></html>
